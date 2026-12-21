@@ -52,3 +52,8 @@ python3 street_talk_scan.py --selftest
 
 詞表的每一條都來自真實的報告、簡報或 README。如需自行新增，格式為每行一條：`regex<TAB>建議改法`。
 
+## 需求
+
+- Python 3，僅使用標準函式庫
+- 逐句判讀需要 Claude Code。其他能讀取 SKILL.md 的 agent 未實測。
+
