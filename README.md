@@ -52,3 +52,8 @@ If a phrase fixed in the sentence read is likely to show up in another document,
 
 Every row in the list came from a real report, slide deck or README. To add your own, write one row per line: `regex<TAB>suggestion`.
 
+## Requirements
+
+- Python 3, standard library only
+- Claude Code for the sentence-by-sentence read. Other agents that read SKILL.md files have not been tested.
+
