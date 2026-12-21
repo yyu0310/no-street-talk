@@ -32,3 +32,17 @@ If you are still writing the text, the skill only lists suggestions. It edits th
 
 It is meant for slides, written reports, emails to professors, mentors or clients, and public posts. Chat with an AI, private notes and speaker notes are left alone.
 
+## Two layers
+
+1. **Word list scan.** `street_talk_scan.py` checks every line against the regex rules in `street_talk.tsv` and prints the line number, the phrase and a suggested rewrite. In Marp decks it skips the front matter and the HTML comments that hold speaker notes.
+2. **Sentence-by-sentence read.** Claude then reads each sentence for a question used as a heading, a casual subject, or a missing technical term.
+
+![Scanner output](docs/scan.png)
+
+You can run the scanner by itself:
+
+```bash
+python3 street_talk_scan.py examples/sample.md   # exit 1 if anything matches
+python3 street_talk_scan.py --selftest
+```
+
