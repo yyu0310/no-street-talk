@@ -46,3 +46,9 @@ python3 street_talk_scan.py examples/sample.md   # exit 1 if anything matches
 python3 street_talk_scan.py --selftest
 ```
 
+## How new rules get added
+
+If a phrase fixed in the sentence read is likely to show up in another document, the skill adds it to `street_talk.tsv` as a regex, and the scanner catches it from then on.
+
+Every row in the list came from a real report, slide deck or README. To add your own, write one row per line: `regex<TAB>suggestion`.
+
