@@ -20,3 +20,15 @@ Or clone it yourself, then restart Claude Code:
 git clone https://github.com/yyu0310/no-street-talk ~/.claude/skills/no-street-talk
 ```
 
+## How to use it
+
+| You say | What happens |
+| --- | --- |
+| `/no-street-talk report.md` | Runs the word list scan, reads every sentence, and lists each problem as before → after |
+| "This sounds too casual", 「太口語」 or 「用詞不夠專業」 | The same, on the text you are working on |
+| "Apply the fixes" | Writes the suggestions into the file |
+
+If you are still writing the text, the skill only lists suggestions. It edits the file only when you ask.
+
+It is meant for slides, written reports, emails to professors, mentors or clients, and public posts. Chat with an AI, private notes and speaker notes are left alone.
+
