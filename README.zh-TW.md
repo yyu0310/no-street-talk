@@ -32,3 +32,17 @@ git clone https://github.com/yyu0310/no-street-talk ~/.claude/skills/no-street-t
 
 適用於簡報、書面報告、寫給教授、業師或客戶的信，以及對外貼文。與 AI 的對話、私人筆記、簡報講者備註不在檢查範圍內。
 
+## 兩層檢查
+
+1. **詞表掃描**：`street_talk_scan.py` 以 `street_talk.tsv` 的 regex 逐行比對，列出行號、命中的詞與建議改法。Marp 簡報會略過 front matter 與存放講者備註的 HTML 註解。
+2. **逐句判讀**：再由 Claude 逐句判讀，處理問句作為標題、主詞過於口語、未使用領域術語等問題。
+
+![掃描器輸出](docs/scan.png)
+
+掃描器亦可單獨執行：
+
+```bash
+python3 street_talk_scan.py examples/sample.md   # 有命中時 exit 1
+python3 street_talk_scan.py --selftest
+```
+
