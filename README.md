@@ -63,3 +63,6 @@ Every row in the list came from a real report, slide deck or README. To add your
 - The scanner matches regex line by line and cannot judge tone. Some hits are fine in context, such as a direct quote.
 - Most rules come from academic and finance writing, for example 獲利 in place of 賺到的錢.
 
+## License
+
+MIT
