@@ -46,3 +46,9 @@ python3 street_talk_scan.py examples/sample.md   # 有命中時 exit 1
 python3 street_talk_scan.py --selftest
 ```
 
+## 詞表如何新增規則
+
+逐句判讀修正的寫法，若可能於其他文稿再次出現，skill 會將其寫成 regex 加入 `street_talk.tsv`，後續文稿即由掃描器直接偵測。
+
+詞表的每一條都來自真實的報告、簡報或 README。如需自行新增，格式為每行一條：`regex<TAB>建議改法`。
+
