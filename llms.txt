@@ -1,0 +1,16 @@
+# no-street-talk
+
+> A Claude Code skill that finds colloquial Chinese in reports, slides and emails and suggests a formal, academic rewrite. A regex word list catches known phrases, Claude reads each sentence for the rest, and new phrases go back into the word list.
+
+Install: git clone https://github.com/yyu0310/no-street-talk ~/.claude/skills/no-street-talk
+
+## Docs
+
+- [README](https://github.com/yyu0310/no-street-talk/blob/main/README.md): what it does, install, limits
+- [SKILL.md](https://github.com/yyu0310/no-street-talk/blob/main/SKILL.md): the steps Claude follows
+- [AGENTS.md](https://github.com/yyu0310/no-street-talk/blob/main/AGENTS.md): layout, tests, use from other agents
+
+## Source
+
+- [street_talk_scan.py](https://github.com/yyu0310/no-street-talk/blob/main/street_talk_scan.py): the scanner
+- [street_talk.tsv](https://github.com/yyu0310/no-street-talk/blob/main/street_talk.tsv): the word list
