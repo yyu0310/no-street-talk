@@ -32,3 +32,17 @@ git clone https://github.com/yyu0310/no-street-talk ~/.claude/skills/no-street-t
 
 适用于幻灯片、书面报告、写给教授、业界导师或客户的信，以及对外帖子。与 AI 的对话、私人笔记、幻灯片讲者备注不在检查范围内。
 
+## 两层检查
+
+1. **词表扫描**：`street_talk_scan.py` 以 `street_talk.tsv` 的 regex 逐行比对，列出行号、命中的词与建议改法。Marp 幻灯片会略过 front matter 与存放讲者备注的 HTML 注解。
+2. **逐句判读**：再由 Claude 逐句判读，处理问句作为标题、主词过于口语、未使用领域术语等问题。
+
+![扫描器输出](docs/scan.png)
+
+扫描器亦可单独运行：
+
+```bash
+python3 street_talk_scan.py examples/sample.md   # 有命中时 exit 1
+python3 street_talk_scan.py --selftest
+```
+
