@@ -1,66 +1,66 @@
 # no-street-talk
 
-A Claude Code skill that finds colloquial Chinese in your reports, slides and emails, and rewrites it in a formal, academic register.
+Claude Code skill：找出報告、簡報與信件中的口語用詞，改寫為正式書面語。
 
-I wrote a lot of reports this term, and AI kept making them sound like a street vendor shouting at a market. Each time this skill finds a new casual phrase, it turns it into a rule, so the next document gets checked for it automatically.
+這學期我做了多份報告，發現 AI 經常把報告寫得像菜市場叫賣：「搞定」「一堆」「做不出來的東西」。每次發現新的口語寫法，這支 skill 會寫成一條規則，下一份文稿即可自動偵測。
 
-[繁體中文](README.zh-TW.md) | [简体中文](README.zh-CN.md)
+![六組改寫前後對照](docs/before-after.png)
 
-![Six before and after rewrites](docs/before-after-en.png)
+*左欄是我自己簡報與說明文件裡的原句，右欄是 skill 建議的改寫。*
 
-*Lines from my own slides and docs, translated into English. The skill works on the Chinese originals.*
+**安裝：** 將以下文字貼給 Claude Code。
 
-**Install:** paste this into Claude Code.
+> 將 https://github.com/yyu0310/no-street-talk clone 至 ~/.claude/skills/no-street-talk ，並確認這台電腦已安裝 Python 3。
 
-> Clone https://github.com/yyu0310/no-street-talk into ~/.claude/skills/no-street-talk and check that this computer has Python 3.
-
-Or clone it yourself, then restart Claude Code:
+亦可手動 clone，安裝完成後重新啟動 Claude Code：
 
 ```bash
 git clone https://github.com/yyu0310/no-street-talk ~/.claude/skills/no-street-talk
 ```
 
-## How to use it
+## 使用方式
 
-| You say | What happens |
+| 指令或說法 | 結果 |
 | --- | --- |
-| `/no-street-talk report.md` | Runs the word list scan, reads every sentence, and lists each problem as before → after |
-| "This sounds too casual" | The same, on the text you are working on |
-| "Apply the fixes" | Writes the suggestions into the file |
+| `/no-street-talk report.md` | 先執行詞表掃描，再逐句判讀，每處問題列為「改前 → 改後」 |
+| 「這段太口語」「用詞不夠專業」 | 同上，對象為目前撰寫中的文稿 |
+| 「照建議改」 | 將建議寫入檔案 |
 
-If you are still writing the text, the skill only lists suggestions. It edits the file only when you ask.
+撰寫中的文稿，skill 僅列出建議，經確認後才修改檔案。
 
-It is meant for slides, written reports, emails to professors, mentors or clients, and public posts. Chat with an AI, private notes and speaker notes are left alone.
+適用於簡報、書面報告、寫給教授、業師或客戶的信，以及對外貼文。與 AI 的對話、私人筆記、簡報講者備註不在檢查範圍內。
 
-## Two layers
+## 兩層檢查
 
-1. **Word list scan.** `street_talk_scan.py` checks every line against the regex rules in `street_talk.tsv`. For each hit it prints the file and line number, the casual phrase, a suggested rewrite and the original line. In Marp decks it skips the front matter and the HTML comments that hold speaker notes.
-2. **Sentence-by-sentence read.** Claude then reads each sentence for a question used as a heading, a casual subject, or a missing technical term.
+1. **詞表掃描**：`street_talk_scan.py` 以 `street_talk.tsv` 的 regex 逐行比對，列出行號、命中的詞與建議改法。Marp 簡報會略過 front matter 與存放講者備註的 HTML 註解。
+2. **逐句判讀**：再由 Claude 逐句判讀，處理問句作為標題、主詞過於口語、未使用領域術語等問題。
 
-You can run the scanner by itself:
+![掃描器輸出](docs/scan.png)
+
+掃描器亦可單獨執行：
 
 ```bash
-python3 street_talk_scan.py examples/sample.md   # exit 1 if anything matches
+python3 street_talk_scan.py examples/sample.md   # 有命中時 exit 1
 python3 street_talk_scan.py --selftest
 ```
 
-## How new rules get added
+## 詞表如何新增規則
 
-If a phrase fixed in the sentence read is likely to show up in another document, the skill adds it to `street_talk.tsv` as a regex, and the scanner catches it from then on.
+逐句判讀修正的寫法，若可能於其他文稿再次出現，skill 會將其寫成 regex 加入 `street_talk.tsv`，後續文稿即由掃描器直接偵測。
 
-Every row in the list came from a real report, slide deck or README. To add your own, write one row per line: `regex<TAB>suggestion`.
+詞表的每一條都來自真實的報告、簡報或 README。如需自行新增，格式為每行一條：`regex<TAB>建議改法`。
 
-## Requirements
+## 需求
 
-- Python 3, standard library only
-- Claude Code for the sentence-by-sentence read. Other agents that read SKILL.md files have not been tested.
+- Python 3，僅使用標準函式庫
+- 逐句判讀需要 Claude Code。其他能讀取 SKILL.md 的 agent 未實測。
 
-## Limits
+## 限制
 
-- Chinese text only. Suggestions are written in Traditional Chinese as used in Taiwan, and most rules do not match Simplified Chinese.
-- The scanner matches regex line by line and cannot judge tone. Some hits are fine in context, such as a direct quote.
-- Most rules come from academic and finance writing.
+- 建議改法以台灣繁體中文撰寫，多數規則比對不到簡體字。
+- 掃描器逐行比對 regex，無法判斷語氣。部分命中在上下文中可以保留，例如直接引用的原文。
+- 規則多半來自學術與金融寫作，例如以「獲利」取代「賺到的錢」。
 
-## License
+## 授權
 
 MIT
